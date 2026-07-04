@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DAB-AE · Quantum-Inspired Healthcare Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><path d="M2 16 Q9 2 16 16 T30 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">DAB&#8209;AE</span>
+    </a>
+    <nav class="nav-links">
+      <a href="realtime.html">Live</a>
+      <a href="#console">Console</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#model">Model</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#console">Open console</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Quantum-inspired cognitive processing · Autonomous on-chain enforcement</span>
+      <h1>Anomalies in a healthcare ledger, caught as <em>wave functions</em>—and contained before a human looks.</h1>
+      <p class="lede">DAB-AE encodes every transaction as a cognitive wave function, measures entanglement across features with a dual-attention mechanism, and lets smart contracts act on the result. Detection and response, with no human in the loop.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="realtime.html">View live detection →</a>
+        <a class="btn btn-ghost" href="#console">Try the manual console</a>
+      </div>
+      <dl class="hero-stats" id="heroStats">
+        <div><dt>Peak accuracy</dt><dd>99.72<span>%</span></dd></div>
+        <div><dt>Lowest FPR</dt><dd>0.21<span>%</span></dd></div>
+        <div><dt>Benchmarks</dt><dd>4<span> sets</span></dd></div>
+      </dl>
+    </div>
+    <div class="hero-viz">
+      <canvas id="heroWave" aria-label="Animated quantum wave function"></canvas>
+      <div class="hero-viz-label"><span class="dot"></span> live cognitive field</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSOLE ============ -->
+<section class="section" id="console">
+  <div class="section-head">
+    <span class="kicker">01 · Detection console</span>
+    <h2>Run a transaction through the pipeline</h2>
+    <p>Pick a behavioural scenario or tune the features by hand. The engine computes the anomaly score <code>S</code> with the paper's equations, then the EnforcementManager decides what happens on-chain.</p>
+  </div>
+
+  <div class="console">
+    <!-- left: inputs -->
+    <div class="panel inputs">
+      <div class="panel-head">
+        <h3>Transaction features</h3>
+        <div class="scenario-row" id="scenarioRow"></div>
+      </div>
+      <div class="field-row">
+        <label>Device ID
+          <input type="text" id="deviceId" value="ehr-node-07" />
+        </label>
+        <label>Endpoint trust
+          <input type="range" id="reputation" min="0" max="1" step="0.05" value="0.85" />
+          <span class="range-val" id="reputationVal">0.85</span>
+        </label>
+      </div>
+      <div id="sliders" class="sliders"></div>
+      <button class="btn btn-primary btn-block" id="analyzeBtn">Analyze transaction</button>
+    </div>
+
+    <!-- right: results -->
+    <div class="panel results" id="results" aria-live="polite">
+      <div class="result-empty" id="resultEmpty">
+        <svg viewBox="0 0 48 48" width="40" height="40"><path d="M4 24 Q14 4 24 24 T44 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <p>Run an analysis to see the anomaly score, attention weights, the enforcement action, and the on-chain record.</p>
+      </div>
+      <div class="result-body" id="resultBody" hidden>
+        <div class="score-block">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" id="gaugeSvg">
+              <circle class="gauge-track" cx="60" cy="60" r="52"/>
+              <circle class="gauge-fill" cx="60" cy="60" r="52" id="gaugeFill"/>
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-num" id="scoreNum">0.00</span>
+              <span class="gauge-label">anomaly S</span>
+            </div>
+          </div>
+          <div class="verdict">
+            <span class="verdict-tag" id="verdictTag">—</span>
+            <h4 id="verdictAction">—</h4>
+            <p id="verdictRationale">—</p>
+            <div class="verdict-meta">
+              <span id="chainState" class="chip">—</span>
+              <span id="evidenceHash" class="chip mono">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subhead">Top feature contributions <span>attention-weighted deviation</span></div>
+        <div class="contribs" id="contribs"></div>
+
+        <div class="subhead">Entanglement field <span>pairwise coupling E<sub>ij</sub></span></div>
+        <canvas id="entCanvas" class="ent-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEDGER ============ -->
+<section class="section section-tint" id="ledger">
+  <div class="section-head">
+    <span class="kicker">02 · Blockchain ledger</span>
+    <h2>A tamper-evident audit trail</h2>
+    <p>Every detection above the dynamic threshold becomes a SHA-256-chained block in the DetectionRegistry. Validators reach consensus; the AdaptiveLearning contract folds confirmed anomalies back into the model.</p>
+  </div>
+  <div class="ledger-stats" id="ledgerStats"></div>
+  <div class="ledger-wrap">
+    <table class="ledger-table">
+      <thead><tr><th>#</th><th>Device</th><th>Score</th><th>Action</th><th>Evidence hash</th><th>Block hash</th></tr></thead>
+      <tbody id="ledgerBody"><tr><td colspan="6" class="muted">No detections logged yet — run an analysis above.</td></tr></tbody>
+    </table>
+  </div>
+  <button class="btn btn-ghost" id="verifyBtn">Verify chain integrity</button>
+  <span id="verifyResult" class="verify-result"></span>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section class="section" id="model">
+  <div class="section-head">
+    <span class="kicker">03 · The model</span>
+    <h2>Four layers, one decision</h2>
+    <p>DAB-AE pairs quantum-inspired representation with a dual-attention core. Here is the pipeline, end to end.</p>
+  </div>
+  <ol class="pipeline">
+    <li><span class="pl-step">Quantum cognitive</span><h4>Wave functions &amp; entanglement</h4><p>Each feature becomes <code>Wᵢ = Aᵢ·e^{jPᵢ}·Fᵢ</code>. Amplitude is structural significance, phase is temporal position. Pairwise entanglement <code>Eᵢⱼ</code> couples features with an exponential time decay.</p></li>
+    <li><span class="pl-step">Dual attention</span><h4>Time and space, in parallel</h4><p>A Schrödinger-like branch tracks temporal evolution; a quantum-field branch maps spatial coupling with a Gaussian field. A learned gate α fuses them.</p></li>
+    <li><span class="pl-step">Fusion</span><h4>Concatenate &amp; compress</h4><p>Temporal and spatial tensors concatenate, then a 128-unit ReLU dense layer isolates the features that matter for anomaly separation.</p></li>
+    <li><span class="pl-step">Anomaly score</span><h4>A probability between 0 and 1</h4><p>A sigmoid maps the fused vector to <code>S ∈ [0,1]</code>. Cross the dynamic threshold θ(t) and the smart contracts take over.</p></li>
+  </ol>
+
+  <div class="bench">
+    <h3>Benchmark performance</h3>
+    <p class="muted">Reported across four public intrusion-detection datasets.</p>
+    <div class="bench-grid" id="benchGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section-tint" id="about">
+  <div class="about-grid">
+    <div class="section-head about-head">
+      <span class="kicker">04 · About</span>
+      <h2>Why we built DAB-AE</h2>
+    </div>
+    <div class="about-body">
+      <p>Blockchain made healthcare data transparent and immutable—but immutability cuts both ways. A falsified record, a colluding validator, or an exploited contract is just as permanent as a legitimate one. Traditional, signature-based detection wasn't built for this dynamic, interconnected setting.</p>
+      <p>DAB-AE treats the ledger as a living cognitive field. By borrowing the mathematics of quantum mechanics—wave functions, entanglement, Schrödinger evolution—it reads the subtle, coordinated patterns that simpler models miss. And because detection alone isn't protection, it wires the result straight into smart contracts that quarantine, alert, or isolate on their own.</p>
+      <div class="about-cards">
+        <div class="acard"><span class="anum">First</span><p>integration of quantum-inspired processing with on-chain self-enforcement.</p></div>
+        <div class="acard"><span class="anum">Dual</span><p>spatial and temporal attention running in parallel for real-time detection.</p></div>
+        <div class="acard"><span class="anum">Zero</span><p>human intervention required between detection and containment.</p></div>
+      </div>
+      <p class="byline">Developed at the Faculty of Computers and Information, Information Systems Department, Assiut University, Egypt — by M. A. Fouly, T. H. A. Soliman, and A. I. Taloba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="section-head">
+      <span class="kicker">05 · Contact</span>
+      <h2>Get in touch</h2>
+      <p>Questions about the model, the deployment, or a collaboration? Send a note and the research team will respond.</p>
+      <ul class="contact-list">
+        <li><span>Research group</span><a href="mailto:M.A.Fouly@aun.edu.eg">M.A.Fouly@aun.edu.eg</a></li>
+        <li><span>Supervision</span><a href="mailto:Taysirhs@aun.edu.eg">Taysirhs@aun.edu.eg</a></li>
+        <li><span>Institution</span>Assiut University, Egypt</li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <label>Name<input type="text" id="cName" required placeholder="Dr. Jane Okafor" /></label>
+      <label>Email<input type="email" id="cEmail" required placeholder="you@hospital.org" /></label>
+      <label>Role
+        <select id="cRole">
+          <option>Healthcare provider</option>
+          <option>Security researcher</option>
+          <option>Blockchain engineer</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message<textarea id="cMsg" rows="4" required placeholder="Tell us about your deployment…"></textarea></label>
+      <button type="submit" class="btn btn-primary btn-block">Send message</button>
+      <p class="form-note" id="formNote" hidden>Thanks — your message is queued. We'll be in touch shortly.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" width="24" height="24"><path d="M2 16 Q9 2 16 16 T30 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span>
+      <span>DAB-AE</span>
+    </div>
+    <p>A research prototype for abnormal-behaviour detection and autonomous enforcement in blockchain-based healthcare systems. Demonstration use only — not a certified clinical security product.</p>
+    <nav class="footer-links">
+      <a href="#console">Console</a><a href="#ledger">Ledger</a><a href="#model">Model</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

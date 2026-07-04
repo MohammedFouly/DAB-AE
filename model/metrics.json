@@ -1,0 +1,102 @@
+{
+  "test_accuracy": 0.9992,
+  "binary_anomaly": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "tp": 4800,
+    "tn": 3600,
+    "fp": 0,
+    "fn": 0
+  },
+  "per_class": {
+    "normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3600.0
+    },
+    "tampering": {
+      "precision": 0.9983,
+      "recall": 0.9958,
+      "f1-score": 0.9971,
+      "support": 1200.0
+    },
+    "collusion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1200.0
+    },
+    "injection": {
+      "precision": 0.9958,
+      "recall": 0.9983,
+      "f1-score": 0.9971,
+      "support": 1200.0
+    },
+    "exploit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1200.0
+    },
+    "macro avg": {
+      "precision": 0.9988,
+      "recall": 0.9988,
+      "f1-score": 0.9988,
+      "support": 8400.0
+    },
+    "weighted avg": {
+      "precision": 0.9992,
+      "recall": 0.9992,
+      "f1-score": 0.9992,
+      "support": 8400.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      3600,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1195,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      1200,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      1198,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1200
+    ]
+  ],
+  "class_names": [
+    "normal",
+    "tampering",
+    "collusion",
+    "injection",
+    "exploit"
+  ],
+  "epochs_trained": 14
+}

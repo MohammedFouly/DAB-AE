@@ -1,0 +1,17 @@
+{
+  "name": "dabae-chain",
+  "version": "1.0.0",
+  "description": "Local blockchain (Hardhat) for the DAB-AE healthcare system",
+  "scripts": {
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.cjs --network localhost",
+    "generate": "hardhat run scripts/generate-traffic.cjs --network localhost",
+    "compile": "hardhat compile"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

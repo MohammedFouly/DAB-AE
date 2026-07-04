@@ -1,0 +1,30 @@
+{
+  "feature_names": [
+    "telemetryVolume",
+    "accessFrequency",
+    "cpuUtilization",
+    "txMetadataDrift",
+    "geoDistance",
+    "issuerValidatorOverlap",
+    "sequenceConsistency",
+    "contractCallDepth"
+  ],
+  "feature_max": [
+    500.0,
+    60.0,
+    75.0,
+    0.30000001192092896,
+    50.0,
+    0.20000000298023224,
+    1.0,
+    4.0
+  ],
+  "invert_index": 6,
+  "class_names": [
+    "normal",
+    "tampering",
+    "collusion",
+    "injection",
+    "exploit"
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DAB-AE · Real-Time Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="realtime.css" />
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M2 16 Q9 2 16 16 T30 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span>
+      <span class="brand-text">DAB&#8209;AE</span>
+    </a>
+    <nav class="nav-links">
+      <!-- <a href="index.html#console">Manual console</a> -->
+      <a href="index.html#model">Model</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <span class="live-badge" id="liveBadge"><span class="live-dot"></span> LIVE</span>
+  </div>
+</header>
+
+<section class="rt-hero">
+  <span class="eyebrow">Real-time detection · trained DAB-AE model · autonomous enforcement</span>
+  <h1>Live anomaly detection on the healthcare ledger</h1>
+  <p class="lede">A blockchain-healthcare network streams transactions continuously. Each one is scored the instant it appears by the trained DAB-AE neural network. Anomalies are enforced and chained on-chain automatically.</p>
+  <div class="rt-controls">
+    <button class="btn btn-primary" id="startBtn">Pause stream</button>
+    <label class="rate-ctl">Attack rate
+      <input type="range" id="attackRate" min="0" max="0.6" step="0.02" value="0.18" />
+      <span id="attackRateVal">18%</span>
+    </label>
+    <label class="rate-ctl">Speed
+      <input type="range" id="speed" min="400" max="3000" step="100" value="1500" />
+      <span id="speedVal">1.5s</span>
+    </label>
+    <span class="model-tag" id="modelTag">connecting…</span>
+  </div>
+</section>
+
+<section class="rt-metrics" id="rtMetrics">
+  <div class="metric"><span class="m-num" id="mProcessed">0</span><span class="m-label">transactions processed</span></div>
+  <div class="metric"><span class="m-num" id="mAnomalies">0</span><span class="m-label">anomalies detected</span></div>
+  <div class="metric"><span class="m-num" id="mEnforced">0</span><span class="m-label">autonomous actions</span></div>
+  <div class="metric"><span class="m-num" id="mAccuracy">—</span><span class="m-label">live accuracy</span></div>
+  <div class="metric"><span class="m-num" id="mF1">—</span><span class="m-label">live F1-score</span></div>
+</section>
+
+<section class="rt-main">
+  <div class="rt-col">
+    <div class="rt-panel">
+      <div class="rt-panel-head"><h3>Live transaction stream</h3><span class="muted" id="streamNote">newest first</span></div>
+      <div class="stream" id="stream"></div>
+    </div>
+  </div>
+  <div class="rt-col rt-col-side">
+    <div class="rt-panel">
+      <div class="rt-panel-head"><h3>Detection mix</h3></div>
+      <div class="classbars" id="classBars"></div>
+    </div>
+    <div class="rt-panel">
+      <div class="rt-panel-head"><h3>On-chain detections</h3><span class="muted" id="chainNote">—</span></div>
+      <div class="chain-list" id="chainList"><p class="muted empty">Anomalies will be anchored here as they're detected.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="brand-mark"><svg viewBox="0 0 32 32" width="24" height="24"><path d="M2 16 Q9 2 16 16 T30 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><span>DAB-AE</span></div>
+    <p>Real-time System. The stream is a blockchain-healthcare network, the detector is a trained DAB-AE neural network.</p>
+    <nav class="footer-links"><a href="index.html">Overview</a><a href="index.html#model">Model</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<script src="realtime.js"></script>
+</body>
+</html>

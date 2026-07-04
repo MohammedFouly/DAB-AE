@@ -1,0 +1,16 @@
+{
+  "name": "dabae-backend",
+  "version": "1.0.0",
+  "description": "DAB-AE: Detect Abnormal Behaviors with Autonomous Enforcement - Blockchain Healthcare Backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

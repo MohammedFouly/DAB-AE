@@ -1,0 +1,17 @@
+{
+  "name": "dabae-system",
+  "version": "2.0.0",
+  "description": "DAB-AE real-time blockchain-healthcare anomaly detection system",
+  "type": "module",
+  "scripts": {
+    "start": "node realtime/rt-server.js",
+    "start:manual": "node backend/server.js",
+    "model": "cd model && python3 infer_service.py"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ethers": "^6.17.0",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
